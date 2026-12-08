@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Une plateforme personnelle pour organiser et regarder des épisodes d'anime.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>AnimeVerse — Épisodes d'anime</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#090910;--panel:#141421;--purple:#9b5cff;--pink:#e24dba;--text:#f5f2ff;--muted:#a5a0b5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}.topbar{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;background:#090910eF;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}.logo{font-weight:900;letter-spacing:1.5px;color:white;text-decoration:none;font-size:1.2rem}.logo span{color:var(--purple)}nav{display:flex;gap:30px}nav a,.top-link{color:#d9d4e8;text-decoration:none;font-size:.9rem}.top-link{border:1px solid #9b5cff88;border-radius:30px;padding:10px 18px}.hero{min-height:490px;padding:85px 9%;display:flex;align-items:center;justify-content:space-between;overflow:hidden;background:radial-gradient(ellipse at 78% 45%,#54278b77,transparent 40%),linear-gradient(110deg,#0c0b16,#171022 60%,#090910)}.hero-content{max-width:590px;position:relative;z-index:1}.eyebrow{font-size:.7rem;letter-spacing:3px;font-weight:800;color:#b78aff;margin:0 0 13px}.hero h1{font-size:clamp(2.7rem,6vw,5rem);line-height:1.03;margin:0 0 20px;letter-spacing:-3px}.hero h1 span{color:#b88aff}.hero-content>p:not(.eyebrow){color:#c0b9d0;line-height:1.8;max-width:500px}.primary-btn{display:inline-block;margin-top:18px;background:linear-gradient(100deg,var(--purple),var(--pink));color:white;text-decoration:none;padding:14px 22px;border-radius:9px;font-weight:700}.hero-mark{font-size:clamp(5rem,14vw,11rem);font-weight:900;color:#ffffff0c;transform:rotate(-12deg);user-select:none}.section{padding:65px 9%}.section-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:25px}.section h2{font-size:2rem;margin:0}.muted,small{color:var(--muted)}.anime-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.anime-card{background:var(--panel);border:1px solid #ffffff12;border-radius:14px;padding:10px;text-align:left;color:var(--text);font:inherit;cursor:pointer;transition:.2s}.anime-card:hover,.anime-card.selected{transform:translateY(-4px);border-color:var(--purple);box-shadow:0 12px 35px #6b36a52a}.anime-card strong,.anime-card small{display:block;margin:12px 7px 0}.anime-card small{margin-top:5px}.poster{height:210px;border-radius:9px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}.poster:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#09091099,transparent)}.poster span{z-index:1;font-weight:900;font-size:1.3rem;text-shadow:0 3px 15px #000;text-align:center;padding:10px}.poster-one{background:radial-gradient(circle at 70% 25%,#c5b8ff,#4e277b 35%,#10101e 75%)}.poster-two{background:radial-gradient(circle at 35% 30%,#ffb35c,#a52c30 38%,#17101e 78%)}.poster-three{background:radial-gradient(circle at 70% 30%,#8ee7ff,#2670a1 38%,#11162a 78%)}.player-section{padding-top:25px}.live-label{font-size:.7rem;color:#c9a6ff;border:1px solid #9b5cff66;padding:7px 12px;border-radius:30px;letter-spacing:1px}.player-shell{background:#000;border:1px solid #ffffff1a;border-radius:14px;overflow:hidden;aspect-ratio:16/9;display:grid;place-items:center}.player-shell video,.player-shell iframe{width:100%;height:100%;border:0;object-fit:contain}.empty-player{text-align:center;padding:25px;max-width:480px}.empty-player h3{margin:10px 0}.empty-player p,.notice{color:var(--muted);line-height:1.7;font-size:.88rem}.play-symbol{font-size:2.5rem;color:var(--purple)}.episode-info{display:flex;justify-content:space-between;align-items:center;margin-top:22px}.episode-list{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 24px}.episode-button{border:1px solid #9b5cff66;background:#171323;color:var(--text);padding:10px 14px;border-radius:8px;cursor:pointer;font:inherit}.episode-button:hover,.episode-button.active{background:#6d3bb0;border-color:#b88aff}.episode-navigation{display:flex;gap:10px;margin:0 0 22px}.episode-navigation button:disabled{opacity:.4;cursor:not-allowed}.episode-info h3{margin:0}.notice{border-left:3px solid var(--purple);padding:10px 14px;background:#151020;border-radius:0 8px 8px 0}footer{border-top:1px solid #ffffff15;padding:25px 9%;display:flex;justify-content:space-between;align-items:center}footer p{color:var(--muted);font-size:.8rem}
+@media(max-width:700px){.topbar{padding:0 5%;height:68px}nav{gap:12px}nav a{font-size:.75rem}.top-link{display:none}.hero{padding:65px 7%;min-height:420px}.hero-mark{display:none}.section{padding:48px 6%}.anime-grid{grid-template-columns:1fr 1fr;gap:13px}.poster{height:155px}.section-heading{align-items:start;gap:12px}.section h2{font-size:1.6rem}.muted{font-size:.75rem}footer{padding:22px 6%;gap:12px}footer p{text-align:right}}
+@media(max-width:430px){nav a:nth-child(2){display:none}.anime-grid{grid-template-columns:1fr}.poster{height:190px}}
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="#accueil">ANIME<span>VERSE</span></a>
+    <nav><a href="#accueil">Accueil</a><a href="#catalogue">Catalogue</a><a href="#lecteur">Épisodes</a></nav>
+    <a class="top-link" href="#lecteur">Regarder</a>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="hero-content">
+        <p class="eyebrow">TON UNIVERS ANIME</p>
+        <h1>Entre dans<br><span>un autre monde.</span></h1>
+        <p>Retrouve tes séries, choisis un épisode et lance la lecture depuis tes vidéos ou une source officielle intégrée.</p>
+        <a class="primary-btn" href="#catalogue">Explorer le catalogue</a>
+      </div>
+      <div class="hero-mark" aria-hidden="true">アニメ</div>
+    </section>
+
+    <section class="section" id="catalogue">
+      <div class="section-heading"><div><p class="eyebrow">À DÉCOUVRIR</p><h2>Ton catalogue</h2></div><span class="muted">Exemples à personnaliser</span></div>
+      <div class="anime-grid">
+        <button class="anime-card selected" data-title="Jujutsu Kaisen" data-episode="Épisode 1 — Ryomen Sukuna" data-local="" data-embed="https://www.youtube.com/embed/cqTN1AQ09Yg" type="button">
+          <div class="poster poster-one"><span>呪術廻戦</span></div><strong>Jujutsu Kaisen</strong><small>Action · Surnaturel</small>
+        </button>
+        <button class="anime-card" data-title="Demon Slayer" data-episode="Épisode 1 — Cruauté" data-local="" data-embed="" type="button">
+          <div class="poster poster-two"><span>鬼滅の刃</span></div><strong>Demon Slayer</strong><small>Action · Aventure</small>
+        </button>
+        <button class="anime-card" data-title="That Time I Got Reincarnated as a Slime" data-episode="Épisode 1 — La naissance d'un slime" data-local="" data-embed="" type="button">
+          <div class="poster poster-three"><span>転生したらスライムだった件</span></div><strong>Rimuru Tempest</strong><small>Fantaisie · Isekai</small>
+        </button>
+      </div>
+    </section>
+
+    <section class="section player-section" id="lecteur">
+      <div class="section-heading"><div><p class="eyebrow">LECTEUR</p><h2 id="player-title">Jujutsu Kaisen</h2></div><span class="live-label">LECTURE</span></div>
+      <div class="player-shell">
+        <video id="video-player" controls preload="metadata" poster="">
+          <source src="" type="video/mp4">
+          Ton navigateur ne prend pas en charge la vidéo.
+        </video>
+        <iframe id="embed-player" title="Lecteur vidéo intégré" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen hidden></iframe>
+        <div id="empty-player" class="empty-player" hidden>
+          <div class="play-symbol">▶</div>
+          <h3>Aucune vidéo configurée</h3>
+          <p>Ajoute un fichier vidéo dans le dossier <code>videos</code> ou renseigne une URL d'intégration autorisée dans <code>script.js</code>.</p>
+        </div>
+      </div>
+      <p id="youtube-fallback" class="notice" hidden>Si la lecture intégrée ne fonctionne pas, <a id="youtube-link" href="https://www.youtube.com/watch?v=cqTN1AQ09Yg" target="_blank" rel="noopener noreferrer" style="color:#c9a6ff">ouvre la vidéo sur YouTube</a>.</p>
+      <div class="episode-info"><div><p class="eyebrow">EN COURS DE SÉLECTION</p><h3 id="episode-title">Épisode 1 — Ryomen Sukuna</h3></div><span class="muted">Saison 1</span></div>
+      <div id="episode-list" class="episode-list" aria-label="Liste des épisodes"></div>
+      <div class="episode-navigation">
+        <button id="previous-episode" class="episode-button" type="button" disabled>← Précédent</button>
+        <button id="next-episode" class="episode-button" type="button" disabled>Suivant →</button>
+      </div>
+      <p class="notice">Utilise uniquement des vidéos que tu as le droit de diffuser. Pour les lecteurs externes, colle le lien d'intégration officiel fourni par la plateforme, pas une adresse de page ordinaire.</p>
+    </section>
+  </main>
+
+  <footer><a class="logo" href="#accueil">ANIME<span>VERSE</span></a><p>Ton espace anime personnel · 2026</p></footer>
+  <script>
+// ============================================================
+// AJOUTER DES ÉPISODES :
+// 1. Place la vidéo dans le dossier "videos" de ton site.
+// 2. Ajoute une ligne dans la série correspondante ci-dessous.
+// 3. Respecte exactement le nom du fichier et son extension.
+// Exemple : { title: "Épisode 3", src: "videos/jjk-ep3.mp4" }
+// ============================================================
+
+const episodes = {
+  "Jujutsu Kaisen": [
+    { title: "Épisode 1 — Ryomen Sukuna", src: "videos/jjk-s1-ep1.mp4" },
+    { title: "Épisode 2— Pour moi-même", src: "videos/jjk-s1-ep2.mp4" },
+    { title: "Épisode 3— La bâtisseuse ", src: "videos/jjk-s1-ep3.mp4" }
+    // AJOUTE LES ÉPISODES SUIVANTS ICI :
+    // ,{ title: "Épisode 4", src: "videos/jjk-s1-ep4.mp4" }
+  ],
+
+  "Demon Slayer": [
+    { title: "Épisode 1 — Cruauté", src: "videos/demon-slayer-ep1.mp4" },
+    { title: "Épisode 2", src: "videos/demon-slayer-ep2.mp4" }
+    // ,{ title: "Épisode 3", src: "videos/demon-slayer-ep3.mp4" }
+  ],
+
+  "That Time I Got Reincarnated as a Slime": [
+    { title: "Épisode 1 — La naissance d'un slime", src: "videos/rimuru-ep1.mp4" },
+    { title: "Épisode 2", src: "videos/rimuru-ep2.mp4" }
+    // ,{ title: "Épisode 3", src: "videos/rimuru-ep3.mp4" }
+  ]
+};
+
+const cards = document.querySelectorAll('.anime-card');
+const video = document.getElementById('video-player');
+const iframe = document.getElementById('embed-player');
+const empty = document.getElementById('empty-player');
+const playerTitle = document.getElementById('player-title');
+const episodeTitle = document.getElementById('episode-title');
+const episodeList = document.getElementById('episode-list');
+const youtubeFallback = document.getElementById('youtube-fallback');
+const previousButton = document.getElementById('previous-episode');
+const nextButton = document.getElementById('next-episode');
+
+let currentAnime = "";
+let currentEpisodeIndex = -1;
+
+function updateNavigation() {
+  const list = episodes[currentAnime] || [];
+  previousButton.disabled = currentEpisodeIndex <= 0;
+  nextButton.disabled = currentEpisodeIndex < 0 || currentEpisodeIndex >= list.length - 1;
+}
+
+function playEpisode(index) {
+  const list = episodes[currentAnime] || [];
+  if (index < 0 || index >= list.length) return;
+
+  const episode = list[index];
+  currentEpisodeIndex = index;
+
+  video.pause();
+  video.hidden = false;
+  video.removeAttribute('src');
+  video.querySelector('source').src = episode.src;
+  video.load();
+
+  iframe.src = 'about:blank';
+  iframe.hidden = true;
+  empty.hidden = true;
+  youtubeFallback.hidden = true;
+
+  episodeTitle.textContent = episode.title;
+  episodeList.querySelectorAll('.episode-button').forEach((button, buttonIndex) => {
+    button.classList.toggle('active', buttonIndex === index);
+    button.setAttribute('aria-current', buttonIndex === index ? 'true' : 'false');
+  });
+
+  updateNavigation();
+}
+
+function selectAnime(card) {
+  cards.forEach(item => item.classList.remove('selected'));
+  card.classList.add('selected');
+
+  currentAnime = card.dataset.title;
+  currentEpisodeIndex = -1;
+  playerTitle.textContent = currentAnime;
+
+  video.pause();
+  video.hidden = true;
+  video.removeAttribute('src');
+  video.querySelector('source').removeAttribute('src');
+  video.load();
+
+  iframe.src = 'about:blank';
+  iframe.hidden = true;
+  empty.hidden = false;
+  youtubeFallback.hidden = true;
+  episodeList.innerHTML = '';
+
+  const animeEpisodes = episodes[currentAnime] || [];
+
+  if (!animeEpisodes.length) {
+    episodeTitle.textContent = 'Aucun épisode ajouté';
+    updateNavigation();
+    return;
+  }
+
+  animeEpisodes.forEach((episode, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'episode-button';
+    button.textContent = episode.title;
+    button.addEventListener('click', () => playEpisode(index));
+    episodeList.appendChild(button);
+  });
+
+  playEpisode(0);
+}
+
+cards.forEach(card => card.addEventListener('click', () => selectAnime(card)));
+
+previousButton.addEventListener('click', () => {
+  playEpisode(currentEpisodeIndex - 1);
+});
+
+nextButton.addEventListener('click', () => {
+  playEpisode(currentEpisodeIndex + 1);
+});
+
+selectAnime(document.querySelector('.anime-card.selected'));
+  </script>
+</body>
+</html>
